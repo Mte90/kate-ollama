@@ -144,7 +144,15 @@ void KateOllamaView::ollamaRequest(QString prompt)
             QString responseText = jsonObj["response"].toString();
 
             KTextEditor::Cursor cursor = view->cursorPosition();
-            document->insertText(cursor, responseText);
+            static bool thinking;
+                if (!QString::compare(responseText, "<think>", Qt::CaseSensitive)){
+                    thinking = true;
+                }
+                if (!thinking) document->insertText(cursor,responseText);
+
+                if (!QString::compare(responseText, "</think>", Qt::CaseSensitive)){
+                     thinking = false;
+                }
         }
     });
 
